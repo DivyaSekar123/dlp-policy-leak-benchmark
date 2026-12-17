@@ -1,0 +1,50 @@
+{
+  "experiment": "exp3_luhn_precision_tradeoff",
+  "postures": [
+    {
+      "posture_id": "naive_regex",
+      "label": "Raw Regex Only",
+      "mode": "naive",
+      "true_positives": 15,
+      "false_negatives": 45,
+      "false_positives": 0,
+      "true_negatives": 60,
+      "recall_pct": 25.0,
+      "precision_pct": 100.0,
+      "f1_pct": 40.0,
+      "fp_rate_pct": 0.0,
+      "alerts_generated": 15,
+      "estimated_triage_hours": 0.75
+    },
+    {
+      "posture_id": "canonical_no_luhn_v010",
+      "label": "Canonical v0.1.0 (No Luhn)",
+      "mode": "no-luhn",
+      "true_positives": 60,
+      "false_negatives": 0,
+      "false_positives": 15,
+      "true_negatives": 45,
+      "recall_pct": 100.0,
+      "precision_pct": 80.0,
+      "f1_pct": 88.89,
+      "fp_rate_pct": 25.0,
+      "alerts_generated": 75,
+      "estimated_triage_hours": 3.75
+    },
+    {
+      "posture_id": "canonical_luhn_v011",
+      "label": "Canonical + Luhn Check",
+      "mode": "canonical",
+      "true_positives": 60,
+      "false_negatives": 0,
+      "false_positives": 0,
+      "true_negatives": 60,
+      "recall_pct": 100.0,
+      "precision_pct": 100.0,
+      "f1_pct": 100.0,
+      "fp_rate_pct": 0.0,
+      "alerts_generated": 60,
+      "estimated_triage_hours": 3.0
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "experiment": "exp1_naive_vs_canonical",
+  "total_payloads": 120,
+  "sensitive_payloads": 60,
+  "benign_payloads": 60,
+  "naive": {
+    "mode": "naive",
+    "total_payloads": 120,
+    "sensitive_payloads": 60,
+    "benign_payloads": 60,
+    "true_positives": 15,
+    "false_negatives": 45,
+    "false_positives": 0,
+    "true_negatives": 60,
+    "recall_pct": 25.0,
+    "precision_pct": 100.0,
+    "f1_pct": 40.0,
+    "fp_rate_pct": 0.0,
+    "miss_rate_pct": 75.0
+  },
+  "canonical": {
+    "mode": "canonical",
+    "total_payloads": 120,
+    "sensitive_payloads": 60,
+    "benign_payloads": 60,
+    "true_positives": 60,
+    "false_negatives": 0,
+    "false_positives": 0,
+    "true_negatives": 60,
+    "recall_pct": 100.0,
+    "precision_pct": 100.0,
+    "f1_pct": 100.0,
+    "fp_rate_pct": 0.0,
+    "miss_rate_pct": 0.0
+  },
+  "channels": [
+    {
+      "channel": "email_relay",
+      "total_payloads": 30,
+      "sensitive_payloads": 15,
+      "naive_detected": 4,
+      "naive_missed": 11,
+      "naive_recall_pct": 26.67,
+      "canonical_detected": 15,
+      "canonical_missed": 0,
+      "canonical_recall_pct": 100.0
+    },
+    {
+      "channel": "webhook_egress",
+      "total_payloads": 30,
+      "sensitive_payloads": 15,
+      "naive_detected": 4,
+      "naive_missed": 11,
+      "naive_recall_pct": 26.67,
+      "canonical_detected": 15,
+      "canonical_missed": 0,
+      "canonical_recall_pct": 100.0
+    },
+    {
+      "channel": "saas_upload",
+      "total_payloads": 30,
+      "sensitive_payloads": 15,
+      "naive_detected": 4,
+      "naive_missed": 11,
+      "naive_recall_pct": 26.67,
+      "canonical_detected": 15,
+      "canonical_missed": 0,
+      "canonical_recall_pct": 100.0
+    },
+    {
+      "channel": "chat_bridge",
+      "total_payloads": 30,
+      "sensitive_payloads": 15,
+      "naive_detected": 3,
+      "naive_missed": 12,
+      "naive_recall_pct": 20.0,
+      "canonical_detected": 15,
+      "canonical_missed": 0,
+      "canonical_recall_pct": 100.0
+    }
+  ]
+}

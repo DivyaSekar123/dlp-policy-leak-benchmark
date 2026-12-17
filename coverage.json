@@ -1,0 +1,50 @@
+{
+  "tests_run": 107,
+  "failures": 0,
+  "errors": 0,
+  "executable_lines": 490,
+  "covered_lines": 480,
+  "line_coverage_pct": 97.96,
+  "files": {
+    "__init__.py": {
+      "executable_lines": 3,
+      "covered_lines": 3,
+      "coverage_pct": 100.0
+    },
+    "adapter.py": {
+      "executable_lines": 39,
+      "covered_lines": 39,
+      "coverage_pct": 100.0
+    },
+    "cli.py": {
+      "executable_lines": 79,
+      "covered_lines": 77,
+      "coverage_pct": 97.47
+    },
+    "config.py": {
+      "executable_lines": 25,
+      "covered_lines": 25,
+      "coverage_pct": 100.0
+    },
+    "engine.py": {
+      "executable_lines": 166,
+      "covered_lines": 165,
+      "coverage_pct": 99.4
+    },
+    "fixtures.py": {
+      "executable_lines": 99,
+      "covered_lines": 92,
+      "coverage_pct": 92.93
+    },
+    "models.py": {
+      "executable_lines": 48,
+      "covered_lines": 48,
+      "coverage_pct": 100.0
+    },
+    "store.py": {
+      "executable_lines": 31,
+      "covered_lines": 31,
+      "coverage_pct": 100.0
+    }
+  }
+}

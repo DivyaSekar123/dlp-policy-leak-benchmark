@@ -1,0 +1,79 @@
+{
+  "experiment": "exp2_evasion_breakdown",
+  "evasions": [
+    {
+      "evasion_class": "raw",
+      "total_sensitive": 15,
+      "naive_detected": 15,
+      "naive_missed": 0,
+      "naive_miss_rate_pct": 0.0,
+      "canonical_detected": 15,
+      "canonical_missed": 0,
+      "canonical_miss_rate_pct": 0.0
+    },
+    {
+      "evasion_class": "base64",
+      "total_sensitive": 15,
+      "naive_detected": 0,
+      "naive_missed": 15,
+      "naive_miss_rate_pct": 100.0,
+      "canonical_detected": 15,
+      "canonical_missed": 0,
+      "canonical_miss_rate_pct": 0.0
+    },
+    {
+      "evasion_class": "homoglyph_zw",
+      "total_sensitive": 15,
+      "naive_detected": 0,
+      "naive_missed": 15,
+      "naive_miss_rate_pct": 100.0,
+      "canonical_detected": 15,
+      "canonical_missed": 0,
+      "canonical_miss_rate_pct": 0.0
+    },
+    {
+      "evasion_class": "split_delim",
+      "total_sensitive": 15,
+      "naive_detected": 0,
+      "naive_missed": 15,
+      "naive_miss_rate_pct": 100.0,
+      "canonical_detected": 15,
+      "canonical_missed": 0,
+      "canonical_miss_rate_pct": 0.0
+    }
+  ],
+  "entities": [
+    {
+      "entity_type": "SSN",
+      "total_sensitive": 15,
+      "naive_detected": 4,
+      "naive_missed": 11,
+      "canonical_detected": 15,
+      "canonical_missed": 0
+    },
+    {
+      "entity_type": "PAN",
+      "total_sensitive": 15,
+      "naive_detected": 4,
+      "naive_missed": 11,
+      "canonical_detected": 15,
+      "canonical_missed": 0
+    },
+    {
+      "entity_type": "MRN",
+      "total_sensitive": 15,
+      "naive_detected": 4,
+      "naive_missed": 11,
+      "canonical_detected": 15,
+      "canonical_missed": 0
+    },
+    {
+      "entity_type": "API_KEY",
+      "total_sensitive": 15,
+      "naive_detected": 3,
+      "naive_missed": 12,
+      "canonical_detected": 15,
+      "canonical_missed": 0
+    }
+  ]
+}
