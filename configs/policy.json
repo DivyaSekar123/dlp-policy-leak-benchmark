@@ -1,0 +1,12 @@
+{
+  "policy_version": "1.0.0",
+  "require_luhn_for_pan": true,
+  "max_base64_depth": 1,
+  "enable_homoglyph_folding": true,
+  "enable_split_compaction": true,
+  "max_allowed_false_positive_rate_pct": 2.0,
+  "strict_block_on_leak": true,
+  "channels": ["email_relay", "webhook_egress", "saas_upload", "chat_bridge"],
+  "entity_types": ["SSN", "PAN", "MRN", "API_KEY"],
+  "benign_reference_prefixes": ["ORD-", "SHP-", "INV-", "INC-", "PO-", "REF-", "SHA-"]
+}
