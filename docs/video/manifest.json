@@ -1,0 +1,32 @@
+{
+  "replay_type": "real_captured_stdout",
+  "mp4": "docs/demo.mp4",
+  "gif": "docs/demo.gif",
+  "frame_count": 61,
+  "segments": [
+    {
+      "label": "1. Compare naive raw regex DLP vs. canonicalized detection across all 4 evasions",
+      "command": "python3 -m dlp_bench.cli scan --compare",
+      "exit_code": 0,
+      "duration_ms": 52.0
+    },
+    {
+      "label": "2. Reproduce v0.1.0 war story: no-luhn mode flags 15/15 benign 16-digit order IDs",
+      "command": "python3 -m dlp_bench.cli scan --mode no-luhn --evasion benign_order_16d --strict",
+      "exit_code": 1,
+      "duration_ms": 44.97
+    },
+    {
+      "label": "3. Verify Luhn fix clears all 15 benign order IDs with exit code 0",
+      "command": "python3 -m dlp_bench.cli scan --mode canonical --evasion benign_order_16d --strict",
+      "exit_code": 0,
+      "duration_ms": 44.56
+    },
+    {
+      "label": "4. Strict egress gate blocks corpus containing 60 sensitive leaks (exit code 1)",
+      "command": "python3 -m dlp_bench.cli scan --strict",
+      "exit_code": 1,
+      "duration_ms": 47.01
+    }
+  ]
+}

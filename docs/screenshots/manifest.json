@@ -1,0 +1,17 @@
+{
+  "screenshots": [
+    {
+      "file": "docs/screenshots/dlp_report_preview.png",
+      "source_data": [
+        "docs/metrics.json",
+        "docs/experiments/exp2_evasion_breakdown.json"
+      ],
+      "verdict_badge": {
+        "text": "NAIVE DLP: FAIL (75.0% MISS)",
+        "foreground": "#ffffff",
+        "background": "#be123c",
+        "legible": true
+      }
+    }
+  ]
+}
