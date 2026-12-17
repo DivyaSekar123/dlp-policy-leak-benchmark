@@ -1,0 +1,21 @@
+{
+  "rule_pack": "enterprise-dlp-baseline-v1",
+  "entities": [
+    {
+      "id": "SSN",
+      "description": "US Social Security Number (9 digits)"
+    },
+    {
+      "id": "PAN",
+      "description": "16-digit Payment Card Primary Account Number"
+    },
+    {
+      "id": "MRN",
+      "description": "Medical Record Number (MRN-7 digits)"
+    },
+    {
+      "id": "API_KEY",
+      "description": "Cloud IAM access key (AKIA + 16 alnum)"
+    }
+  ]
+}
