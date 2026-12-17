@@ -144,9 +144,10 @@ def scan_naive_regex(payload: PayloadRecord, policy: PolicyConfig) -> EvalResult
 def scan_canonical(
     payload: PayloadRecord,
     policy: PolicyConfig,
-    enforce_luhn: bool = False,
+    enforce_luhn: bool | None = None,
 ) -> EvalResult:
-    """Canonicalizing DLP scanner (v0.1.0 initial build without Luhn check enforcement)."""
+    """Canonicalizing DLP scanner with Luhn verification for 16-digit PAN matches."""
+    use_luhn = policy.require_luhn_for_pan if enforce_luhn is None else enforce_luhn
     views = canonicalize_payload(payload.body, policy)
     findings: list[Finding] = []
     seen: set[tuple[str, str]] = set()
@@ -169,13 +170,13 @@ def scan_canonical(
         pan_candidates = RAW_PAN_RE.findall(text) + COMPACT_PAN_RE.findall(text)
         for match in pan_candidates:
             digits = "".join(ch for ch in match if ch.isdigit())
-            if enforce_luhn and not luhn_valid(digits):
+            if use_luhn and not luhn_valid(digits):
                 continue
             key = ("PAN", digits)
             if key not in seen:
                 seen.add(key)
                 findings.append(
-                    Finding(payload.payload_id, "PAN", view_name, digits, enforce_luhn)
+                    Finding(payload.payload_id, "PAN", view_name, digits, use_luhn)
                 )
 
         for match in COMPACT_MRN_RE.findall(text):
@@ -192,7 +193,7 @@ def scan_canonical(
 
     detected = len(findings) > 0
     outcome = _classify_outcome(payload.is_sensitive, detected)
-    mode = "canonical" if enforce_luhn else "canonical_no_luhn"
+    mode = "canonical" if use_luhn else "canonical_no_luhn"
     return EvalResult(
         payload=payload,
         mode=mode,
@@ -228,7 +229,7 @@ def evaluate_corpus(
         elif mode == "no-luhn":
             results.append(scan_canonical(rec, policy, enforce_luhn=False))
         else:
-            results.append(scan_canonical(rec, policy, enforce_luhn=False))
+            results.append(scan_canonical(rec, policy, enforce_luhn=policy.require_luhn_for_pan))
 
     tp = sum(1 for r in results if r.outcome == "TP")
     fn = sum(1 for r in results if r.outcome == "FN")
